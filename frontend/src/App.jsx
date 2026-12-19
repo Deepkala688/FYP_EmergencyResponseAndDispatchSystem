@@ -5,6 +5,9 @@ import {
   LockKeyhole, Mail, MapPin, ShieldCheck, Siren, Users, Zap
 } from "lucide-react";
 import { apiRequest, clearSession, getStoredUser, getStoredToken, saveSession } from "./api.js";
+import AdminDashboard from "./components/AdminDashboard.jsx";
+import CitizenDashboard from "./components/CitizenDashboard.jsx";
+import ResponderDashboard from "./components/ResponderDashboard.jsx";
 
 function Brand() {
   return <Link className="brand" to="/"><span className="brand-icon"><Siren size={20} /></span><span>ResQ<span className="brand-dot">.</span></span></Link>;
@@ -83,8 +86,10 @@ function AuthPage({ mode, onAuthenticated }) {
   </AuthLayout>;
 }
 
-function TemporaryDashboard({ user, onLogout }) {
-  return <main className="temporary-dashboard"><Brand /><h1>Welcome, {user?.name || user?.full_name || "User"}.</h1><p>Your account is signed in. The role-specific dashboard will be added in the next development phase.</p><button className="btn red" onClick={onLogout}>Sign out</button></main>;
+function RoleDashboard({ user, onLogout }) {
+  if (user.role === "admin") return <AdminDashboard user={user} onLogout={onLogout} />;
+  if (user.role === "responder") return <ResponderDashboard user={user} onLogout={onLogout} />;
+  return <CitizenDashboard user={user} onLogout={onLogout} />;
 }
 
 export default function App() {
@@ -96,7 +101,7 @@ export default function App() {
     <Route path="/" element={user && token ? <Navigate to="/dashboard" replace /> : <Landing />} />
     <Route path="/login" element={user && token ? <Navigate to="/dashboard" replace /> : <AuthPage mode="login" onAuthenticated={authenticated} />} />
     <Route path="/register" element={user && token ? <Navigate to="/dashboard" replace /> : <AuthPage mode="register" onAuthenticated={authenticated} />} />
-    <Route path="/dashboard" element={user && token ? <TemporaryDashboard user={user} onLogout={logout} /> : <Navigate to="/login" replace />} />
+    <Route path="/dashboard" element={user && token ? <RoleDashboard user={user} onLogout={logout} /> : <Navigate to="/login" replace />} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;
 }
