@@ -1,6 +1,7 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import crypto from "node:crypto";
 import { rateLimit } from "express-rate-limit";
 import { pool } from "../db.js";
 
@@ -23,6 +24,42 @@ router.post("/register", authLimit, async (req, res) => {
     if (error.code === "23505") return res.status(409).json({ message: "An account with this email already exists." });
     console.error(error);
     return res.status(500).json({ message: "Could not create account." });
+  }
+});
+
+router.post("/activate-responder", authLimit, async (req, res) => {
+  const { token, password } = req.body;
+  if (!token || !password || password.length < 8) {
+    return res.status(400).json({ message: "A valid invitation token and a password of at least 8 characters are required." });
+  }
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const inviteResult = await client.query(
+      `SELECT ri.id, ri.user_id, u.email FROM responder_invites ri
+       JOIN users u ON u.id = ri.user_id
+       WHERE ri.token_hash = $1 AND ri.consumed_at IS NULL AND ri.expires_at > NOW()
+         AND u.role = 'responder' AND u.is_active = FALSE
+       FOR UPDATE OF ri`,
+      [tokenHash]
+    );
+    const invite = inviteResult.rows[0];
+    if (!invite) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ message: "This invitation is invalid, expired, or has already been used. Contact your administrator for a new invitation." });
+    }
+    const passwordHash = await bcrypt.hash(password, 12);
+    await client.query("UPDATE users SET password_hash = $1, is_active = TRUE WHERE id = $2", [passwordHash, invite.user_id]);
+    await client.query("UPDATE responder_invites SET consumed_at = NOW() WHERE id = $1", [invite.id]);
+    await client.query("COMMIT");
+    return res.json({ message: "Your responder account is activated. You can now sign in.", email: invite.email });
+  } catch (error) {
+    await client.query("ROLLBACK");
+    console.error(error);
+    return res.status(500).json({ message: "Could not activate responder account." });
+  } finally {
+    client.release();
   }
 });
 
