@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import {
   Activity, ArrowRight, CheckCircle2, Eye, EyeOff, FileText,
   LockKeyhole, Mail, MapPin, ShieldCheck, Siren, Users, Zap
@@ -30,10 +30,10 @@ function Landing() {
   </div>;
 }
 
-function AuthLayout({ mode, children }) {
+function AuthLayout({ mode, children, title, description, eyebrow }) {
   const register = mode === "register";
   return <div className="auth-layout"><aside className="auth-banner"><Brand /><div><span className="eyebrow light">RESQ · EMERGENCY COORDINATION</span><h1>{register ? "Be part of a more connected response." : "A coordinated response starts here."}</h1><p>Access a role-based workspace designed to support emergency response coordination.</p><ul><li><CheckCircle2 /> Clear, role-based workspace</li><li><CheckCircle2 /> Connected response information</li><li><CheckCircle2 /> Designed for timely coordination</li></ul></div><small>Academic prototype · ResQ Emergency Response System</small></aside>
-    <main className="auth-main"><Link className="back-link" to="/">← Back to home</Link><div className="auth-card"><div className="mobile-brand"><Brand /></div><span className="eyebrow">{register ? "GET STARTED" : "WELCOME BACK"}</span><h2>{register ? "Create your account" : "Sign in to ResQ"}</h2><p className="sub">{register ? "Enter your details to create a citizen account." : "Enter your details to continue to your dashboard."}</p>{children}<small className="disclaimer">ResQ is an academic prototype, not a replacement for official emergency services.</small></div><small className="copyright">© {new Date().getFullYear()} ResQ Emergency Response System</small></main></div>;
+    <main className="auth-main"><Link className="back-link" to="/">← Back to home</Link><div className="auth-card"><div className="mobile-brand"><Brand /></div><span className="eyebrow">{eyebrow || (register ? "GET STARTED" : "WELCOME BACK")}</span><h2>{title || (register ? "Create your account" : "Sign in to ResQ")}</h2><p className="sub">{description || (register ? "Enter your details to create a citizen account." : "Enter your details to continue to your dashboard.")}</p>{children}<small className="disclaimer">ResQ is an academic prototype, not a replacement for official emergency services.</small></div><small className="copyright">© {new Date().getFullYear()} ResQ Emergency Response System</small></main></div>;
 }
 
 function AuthPage({ mode, onAuthenticated }) {
@@ -86,6 +86,41 @@ function AuthPage({ mode, onAuthenticated }) {
   </AuthLayout>;
 }
 
+function ActivateResponderPage() {
+  const location = useLocation();
+  const token = new URLSearchParams((location.hash || "").replace(/^#/, "")).get("token") || "";
+  const navigate = useNavigate();
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  async function submit(event) {
+    event.preventDefault(); setError(""); setMessage("");
+    if (!token) { setError("The invitation link is missing its token. Ask your administrator for a new invitation."); return; }
+    if (password !== confirm) { setError("Your passwords do not match."); return; }
+    setLoading(true);
+    try {
+      const result = await apiRequest("/auth/activate-responder", { method: "POST", body: JSON.stringify({ token, password }) });
+      setMessage(result.message || "Account activated. You can now sign in.");
+      setTimeout(() => navigate("/login", { replace: true }), 1400);
+    } catch (err) { setError(err.message); }
+    finally { setLoading(false); }
+  }
+
+  return <AuthLayout mode="login" eyebrow="RESPONDER INVITATION" title="Set your password" description="Create a password to activate your ResQ responder account.">
+    <form className="auth-form" onSubmit={submit}>
+      <label>New password<div className="password-wrap"><input type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} minLength={8} autoComplete="new-password" placeholder="At least 8 characters" required /><button type="button" className="eye-btn" onClick={() => setShowPassword(value => !value)} aria-label="Toggle password visibility">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div></label>
+      <label>Confirm password<input type="password" value={confirm} onChange={e => setConfirm(e.target.value)} minLength={8} autoComplete="new-password" placeholder="Enter your password again" required /></label>
+      {error && <div className="form-error" role="alert">{error}</div>}{message && <div className="form-message" role="status">{message}</div>}
+      <button className="btn red submit-btn" disabled={loading}>{loading ? "Activating…" : "Activate responder account"}<ArrowRight size={16} /></button>
+    </form>
+    <div className="auth-switch"><Link to="/login">Return to sign in</Link></div>
+  </AuthLayout>;
+}
+
 function RoleDashboard({ user, onLogout }) {
   if (user.role === "admin") return <AdminDashboard user={user} onLogout={onLogout} />;
   if (user.role === "responder") return <ResponderDashboard user={user} onLogout={onLogout} />;
@@ -101,6 +136,7 @@ export default function App() {
     <Route path="/" element={user && token ? <Navigate to="/dashboard" replace /> : <Landing />} />
     <Route path="/login" element={user && token ? <Navigate to="/dashboard" replace /> : <AuthPage mode="login" onAuthenticated={authenticated} />} />
     <Route path="/register" element={user && token ? <Navigate to="/dashboard" replace /> : <AuthPage mode="register" onAuthenticated={authenticated} />} />
+    <Route path="/activate" element={<ActivateResponderPage />} />
     <Route path="/dashboard" element={user && token ? <RoleDashboard user={user} onLogout={logout} /> : <Navigate to="/login" replace />} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;
