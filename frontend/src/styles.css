@@ -153,3 +153,13 @@ button.nav-item.selected { background: #fff0f0; color: #a91c1c; }
 .capability-field legend { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; }
 .capability-options label { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; }
 
+/* Sign-out confirmation dialog */
+.logout-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(20, 25, 34, .48); backdrop-filter: blur(2px); }
+.logout-modal { position: relative; width: min(420px, 100%); padding: 30px; border-radius: 16px; background: #fff; box-shadow: 0 24px 70px rgba(18, 25, 38, .22); text-align: center; }
+.logout-modal-close { position: absolute; top: 13px; right: 13px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: #f5f6f8; color: #687180; cursor: pointer; }
+.logout-modal-icon { width: 48px; height: 48px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 13px; background: #fff0f0; color: #b91c1c; }
+.logout-modal h2 { margin: 0 0 9px; color: #252d39; font: 700 18px 'Manrope', sans-serif; }
+.logout-modal p { margin: 0; color: #778191; font-size: 12px; line-height: 1.6; }
+.logout-modal-actions { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+@media(max-width:700px) { .logout-modal { padding: 27px 20px; } .logout-modal-actions { flex-direction: column-reverse; } .logout-modal-actions .btn { width: 100%; } }
+

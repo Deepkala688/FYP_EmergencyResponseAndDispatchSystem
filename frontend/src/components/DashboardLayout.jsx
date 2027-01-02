@@ -1,4 +1,5 @@
-import { Activity, Bell, FileText, HeartPulse, Home, LogOut, MapPin, Siren, Users } from "lucide-react";
+import { useState } from "react";
+import { Activity, Bell, FileText, HeartPulse, Home, LogOut, MapPin, Siren, Users, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function Brand() {
@@ -6,6 +7,7 @@ function Brand() {
 }
 
 export default function DashboardLayout({ user, onLogout, children, workspace, navItems: customNavItems, activeNav, onNavigate, pageTitle = "Overview" }) {
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const isAdmin = user.role === "admin";
   const displayName = user.name || user.full_name || "User";
   const defaultNavItems = isAdmin
@@ -21,12 +23,21 @@ export default function DashboardLayout({ user, onLogout, children, workspace, n
       <nav>{navItems.map((item, index) => { const Icon = item.icon; const selected = activeNav ? activeNav === item.key : index === 0; const content = <><Icon size={17} /><span>{item.label}</span>{item.badge && <small>{item.badge}</small>}</>; return onNavigate ? <button type="button" key={item.key || item.label} onClick={() => onNavigate(item.key)} className={`nav-item ${selected ? "selected" : "nav-item-muted"}`}>{content}</button> : item.href ? <a key={item.label} href={item.href} className={`nav-item ${selected ? "selected" : "nav-item-muted"}`}>{content}</a> : <div key={item.label} className={`nav-item ${selected ? "selected" : "nav-item-muted"}`}>{content}</div>; })}</nav>
       <div className="sidebar-bottom">
         <div className="profile-mini"><div className="avatar">{displayName.charAt(0).toUpperCase()}</div><div><strong>{displayName}</strong><span>{workspace}</span></div></div>
-        <button className="logout-btn" onClick={onLogout}><LogOut size={15} /> Sign out</button>
+        <button className="logout-btn" onClick={() => setShowLogoutConfirm(true)}><LogOut size={15} /> Sign out</button>
       </div>
     </aside>
     <main className="dashboard-main"><header className="topbar"><div><span className="breadcrumb">Workspace /</span><strong>{pageTitle}</strong></div><div className="topbar-right"><span className="header-bell"><Bell size={17} /></span><div className="avatar">{displayName.charAt(0).toUpperCase()}</div></div></header>
       <div className="content-area" id="overview">{children}</div>
     </main>
+    {showLogoutConfirm && <div className="logout-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setShowLogoutConfirm(false); }}>
+      <section className="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+        <button type="button" className="logout-modal-close" onClick={() => setShowLogoutConfirm(false)} aria-label="Close confirmation"><X size={18}/></button>
+        <div className="logout-modal-icon"><LogOut size={22}/></div>
+        <h2 id="logout-title">Are you sure you want to log out?</h2>
+        <p>You will be signed out of your ResQ account on this device.</p>
+        <div className="logout-modal-actions"><button type="button" className="btn outline" onClick={() => setShowLogoutConfirm(false)}>Cancel</button><button type="button" className="btn red" onClick={onLogout}>Yes, log out</button></div>
+      </section>
+    </div>}
   </div>;
 }
 
