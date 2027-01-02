@@ -121,7 +121,7 @@ export default function ResponderDashboard({ user, onLogout }) {
     <section className="metric-grid responder-metrics-connected">
       <article className="metric-card"><span className="metric-icon red"><Siren size={18} /></span><span>New assignments</span><strong>{loading ? "…" : data?.counts?.pending ?? 0}</strong><small>Waiting for your decision</small></article>
       <article className="metric-card"><span className="metric-icon blue"><Activity size={18} /></span><span>Active responses</span><strong>{loading ? "…" : data?.counts?.active ?? 0}</strong><small>Accepted assignments</small></article>
-      <article className="metric-card"><span className="metric-icon green"><Radio size={18} /></span><span>Availability</span><strong className="metric-word">{prettyStatus(responder.availability || "unavailable")}</strong><small>Saved in PostgreSQL</small></article>
+      <article className="metric-card"><span className="metric-icon green"><Radio size={18} /></span><span>Availability</span><strong className="metric-word">{prettyStatus(responder.availability || "unavailable")}</strong><small>Saved to your account</small></article>
       <article className="metric-card"><span className={`metric-icon ${sharing ? "green" : "rose"}`}>{sharing ? <Wifi size={18} /> : <WifiOff size={18} />}</span><span>Location sharing</span><strong className="metric-word">{sharing ? "On" : "Off"}</strong><small>{locationState}</small></article>
     </section>
 
@@ -134,6 +134,6 @@ export default function ResponderDashboard({ user, onLogout }) {
     <section className="assignment-section" id="assignments"><div className="assignment-section-heading"><div><span className="eyebrow">DISPATCH WORK QUEUE</span><h2>Your assignments</h2><p>Accept or reject new dispatch requests, then update your progress.</p></div><span className="assignment-count">{assignments.length} active item{assignments.length === 1 ? "" : "s"}</span></div>
       {loading ? <EmptyState title="Loading assignments" text="Retrieving your assignments from the server." /> : assignments.length ? <div className="response-assignment-list">{assignments.map(assignment => <AssignmentCard key={assignment.assignment_id} assignment={assignment} onDecision={decide} onStatus={updateStatus} busyId={busyId} />)}</div> : <EmptyState title="No assignments at the moment" text="When an administrator or dispatch process assigns an emergency to you, it will appear here." />}
     </section>
-    <div className="safety-notice"><ShieldCheck size={18} /><span><strong>Prototype safety note</strong> Use this interface with simulated data only. It is not connected to real emergency services and does not replace official dispatch procedures.</span></div>
+    <div className="safety-notice"><ShieldCheck size={18} /><span><strong>Emergency safety</strong> For real-world emergencies, follow your organisation’s official response procedures.</span></div>
   </DashboardLayout>;
 }

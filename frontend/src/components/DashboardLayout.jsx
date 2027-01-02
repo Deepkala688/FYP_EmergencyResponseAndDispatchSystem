@@ -1,4 +1,4 @@
-import { Activity, Bell, FileText, HeartPulse, Home, LogOut, MapPin, ShieldCheck, Siren, Users } from "lucide-react";
+import { Activity, Bell, FileText, HeartPulse, Home, LogOut, MapPin, Siren, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function Brand() {
@@ -19,13 +19,13 @@ export default function DashboardLayout({ user, onLogout, children, workspace, n
   return <div className="dashboard-shell">
     <aside className="sidebar"><Brand /><div className="side-label">{workspace.toUpperCase()} WORKSPACE</div>
       <nav>{navItems.map((item, index) => { const Icon = item.icon; const selected = activeNav ? activeNav === item.key : index === 0; const content = <><Icon size={17} /><span>{item.label}</span>{item.badge && <small>{item.badge}</small>}</>; return onNavigate ? <button type="button" key={item.key || item.label} onClick={() => onNavigate(item.key)} className={`nav-item ${selected ? "selected" : "nav-item-muted"}`}>{content}</button> : item.href ? <a key={item.label} href={item.href} className={`nav-item ${selected ? "selected" : "nav-item-muted"}`}>{content}</a> : <div key={item.label} className={`nav-item ${selected ? "selected" : "nav-item-muted"}`}>{content}</div>; })}</nav>
-      <div className="sidebar-bottom"><div className="prototype-note"><ShieldCheck size={15} /> Academic prototype environment</div>
+      <div className="sidebar-bottom">
         <div className="profile-mini"><div className="avatar">{displayName.charAt(0).toUpperCase()}</div><div><strong>{displayName}</strong><span>{workspace}</span></div></div>
         <button className="logout-btn" onClick={onLogout}><LogOut size={15} /> Sign out</button>
       </div>
     </aside>
-    <main className="dashboard-main"><header className="topbar"><div><span className="breadcrumb">Workspace /</span><strong>{pageTitle}</strong></div><div className="topbar-right"><span className="system-status"><span className="status-dot" /> Local prototype</span><span className="header-bell"><Bell size={17} /></span><div className="avatar">{displayName.charAt(0).toUpperCase()}</div></div></header>
-      <div className="content-area" id="overview">{children}<p className="dashboard-disclaimer">ResQ is an academic prototype and is not connected to real emergency services.</p></div>
+    <main className="dashboard-main"><header className="topbar"><div><span className="breadcrumb">Workspace /</span><strong>{pageTitle}</strong></div><div className="topbar-right"><span className="header-bell"><Bell size={17} /></span><div className="avatar">{displayName.charAt(0).toUpperCase()}</div></div></header>
+      <div className="content-area" id="overview">{children}</div>
     </main>
   </div>;
 }

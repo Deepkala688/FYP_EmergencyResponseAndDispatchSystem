@@ -146,4 +146,10 @@ button.nav-item.selected { background: #fff0f0; color: #a91c1c; }
 .citizen-status.resolved { background: #e8f7ee; color: #21834b; }
 @media(max-width:700px) { .citizen-location-panel { grid-template-columns: 1fr; } .citizen-location-capture { align-items: stretch; flex-direction: column; } .citizen-location-capture .btn { justify-content: center; } .citizen-report-row { flex-wrap: wrap; } .citizen-status { margin-left: 49px; } }
 
+/* Consistent form typography across responder management and dashboard forms */
+.responder-create-form > label { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: #394150; }
+.responder-create-form input, .responder-create-form select { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; }
+.responder-create-form input::placeholder { color: #9aa2ad; font-weight: 400; }
+.capability-field legend { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; }
+.capability-options label { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; }
 
