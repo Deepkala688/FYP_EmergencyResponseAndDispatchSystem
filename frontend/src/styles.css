@@ -104,3 +104,46 @@
 @media (max-width: 420px) {
   .responder-create-form .capability-options { grid-template-columns: 1fr; }
 }
+
+/* Citizen dashboard reporting and navigation */
+.nav-item { font-family: inherit; }
+button.nav-item { width: 100%; border: 0; text-align: left; cursor: pointer; background: transparent; }
+button.nav-item.selected { background: #fff0f0; color: #a91c1c; }
+.citizen-metrics { margin-bottom: 18px; }
+.citizen-action-button { width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.citizen-action-button:hover { border-color: #e7b5b8; transform: translateY(-1px); }
+.citizen-link { color: #b91c1c; font-size: 11px; font-weight: 700; }
+.citizen-form-panel { padding: 24px; }
+.citizen-emergency-form { display: grid; gap: 17px; max-width: 780px; }
+.citizen-emergency-form > label { display: grid; gap: 7px; color: #394150; font-size: 12px; font-weight: 600; }
+.citizen-emergency-form input, .citizen-emergency-form select, .citizen-emergency-form textarea { width: 100%; border: 1px solid #e1e5eb; border-radius: 8px; background: white; padding: 11px 12px; color: #26303d; font: 400 13px 'DM Sans', sans-serif; outline: none; }
+.citizen-emergency-form textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+.citizen-emergency-form input:focus, .citizen-emergency-form select:focus, .citizen-emergency-form textarea:focus { border-color: #c52b36; box-shadow: 0 0 0 3px #c52b3612; }
+.citizen-location-capture { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px; border: 1px solid #e8ebef; border-radius: 10px; background: #fafbfc; }
+.citizen-location-capture > div { display: grid; gap: 6px; }
+.citizen-location-capture strong { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #303947; }
+.citizen-location-capture strong svg { color: #b91c1c; }
+.citizen-location-capture small, .citizen-help-text { color: #7b8492; font-size: 11px; }
+.citizen-help-text { margin: -8px 0 0; }
+.citizen-notice { display: flex; align-items: center; gap: 8px; }
+.citizen-location-panel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 24px; }
+.citizen-location-illustration { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; background: #fff0f0; color: #b91c1c; }
+.citizen-location-copy h3 { margin: 0 0 7px; font-size: 15px; }
+.citizen-location-copy p { margin: 0; color: #737d8b; font-size: 12px; line-height: 1.6; }
+.citizen-location-copy small { display: block; margin-top: 8px; color: #21834b; font-size: 10px; }
+.citizen-location-actions { display: grid; gap: 8px; }
+.citizen-report-list { display: grid; }
+.citizen-report-row { display: flex; align-items: flex-start; gap: 13px; padding: 16px 0; border-bottom: 1px solid #edf0f3; }
+.citizen-report-row:last-child { border-bottom: 0; }
+.citizen-report-icon { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: #fff0f0; color: #b91c1c; }
+.citizen-report-main { min-width: 0; flex: 1; }
+.citizen-report-main strong { color: #2d3541; font-size: 12px; }
+.citizen-report-main p { margin: 5px 0; color: #737d8b; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.citizen-report-main small { display: flex; align-items: center; gap: 5px; color: #929aa5; font-size: 10px; }
+.citizen-status { flex: 0 0 auto; border-radius: 30px; padding: 5px 9px; background: #f1f3f5; color: #667080; font-size: 9px; font-weight: 700; text-transform: capitalize; }
+.citizen-status.pending { background: #fff6e6; color: #96610d; }
+.citizen-status.assigned, .citizen-status.en_route, .citizen-status.on_scene { background: #eaf2ff; color: #315f9d; }
+.citizen-status.resolved { background: #e8f7ee; color: #21834b; }
+@media(max-width:700px) { .citizen-location-panel { grid-template-columns: 1fr; } .citizen-location-capture { align-items: stretch; flex-direction: column; } .citizen-location-capture .btn { justify-content: center; } .citizen-report-row { flex-wrap: wrap; } .citizen-status { margin-left: 49px; } }
+
+
